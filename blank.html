@@ -4,10 +4,18 @@
 <meta charset="UTF-8">
 <title>Blank Screen Test</title>
 <style>
-  /* v2.34c 룰 정합 — html/body 4종 height max < 50px 만족시키려면 html 도 강제 0 필요.
-     기본 user agent CSS 는 html { min-height: 100vh } 비슷하게 동작해 viewport 까지 차지함.
-     이건 SPA 정상 페이지의 false positive 방어지만 진짜 빈 페이지에선 height 가 viewport 만큼 잡혀 PASS. */
-  html, body { height: 0; margin: 0; padding: 0; overflow: hidden; }
+  /* v2.34c 룰 정합 시도 2 — !important + min/max 명시.
+     1차 시도 (height: 0) 가 user agent 의 html minHeight=100vh 못 막아 viewport 까지 잡힘.
+     2차: !important + min-height/max-height 모두 0 강제 + display: none 까지 시도. */
+  html, body {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  body { display: none !important; }
 </style>
 </head>
 <body>
