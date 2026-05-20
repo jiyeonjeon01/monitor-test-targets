@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Content Invalid Test</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #333; }
+  h1 { border-bottom: 2px solid #c00; color: #c00; padding-bottom: 0.3rem; }
+  .info { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8rem 1rem; margin: 1rem 0; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>BODY_INVALID Test</h1>
+<p>이 페이지는 정상 HTML 처럼 보이지만 본문에 Spring Boot 의 기본 에러 페이지 시그니처를 의도적으로 포함합니다.</p>
+<div class="info">
+  <strong>Monitor 기대 동작:</strong><br>
+  HTTP 200 OK 응답이지만 BodySanityChecker 가 본문에서 다음 시그니처를 검출 → <code>BODY_INVALID</code>:
+  <ul>
+    <li>Whitelabel Error Page</li>
+  </ul>
+  이는 운영 환경에서 Spring Boot 가 예외 발생 시 200 으로 잘못 반환하는 케이스 (200-위장 에러 페이지) 를 잡기 위함.
+</div>
+<p>실제 시그니처 텍스트: <code>Whitelabel Error Page</code></p>
+<p>BodySanityChecker.ERROR_PAGE_SIGNATURES 의 다른 항목: <code>502 Bad Gateway</code> / <code>503 Service Unavailable</code> / <code>504 Gateway Timeout</code> / <code>&lt;title&gt;Error</code>.</p>
+</body>
+</html>

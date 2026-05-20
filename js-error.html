@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>JS Error Test</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #333; }
+  h1 { border-bottom: 2px solid #c00; color: #c00; padding-bottom: 0.3rem; }
+  .info { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8rem 1rem; margin: 1rem 0; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>JAVASCRIPT_ERROR Test</h1>
+<p>이 페이지는 로드 직후 <code>throw new Error()</code> 를 발생시킵니다.</p>
+<div class="info">
+  <strong>Monitor 기대 동작:</strong><br>
+  PlaywrightSession 의 <code>page.on("pageerror")</code> 가 JS 에러 캡처 →
+  cycle summary 의 <code>js_error_messages</code> 에 누적 → 알림 메시지 "최근에러:" 라인 + 스크린샷 첨부 (v2.34i / v2.38).
+</div>
+<p>브라우저 콘솔 (F12) 을 열면 빨간 에러 메시지가 보입니다.</p>
+
+<script>
+  // PRD §4.2.4 BROWSER_RENDER — JAVASCRIPT_ERROR 트리거.
+  // 로드 직후 즉시 throw — Playwright 의 pageerror 이벤트가 캡처.
+  throw new Error("의도적 JS 에러 — monitor v2.34i / v2.38 캡처 검증용");
+</script>
+</body>
+</html>

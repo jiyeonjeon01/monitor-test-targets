@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Monitor Test Targets</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #333; }
+  h1 { border-bottom: 2px solid #333; padding-bottom: 0.3rem; }
+  ul { line-height: 1.8; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+  .desc { color: #666; font-size: 0.9em; margin-left: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Monitor Test Targets</h1>
+<p>site-pulse-monitor 의 Quality 계층 (BROWSER_RENDER / CONTENT) step 트리거용 테스트 페이지 모음.</p>
+
+<h2>페이지 목록</h2>
+<ul>
+  <li>
+    <a href="./js-error.html">js-error.html</a> — <code>JAVASCRIPT_ERROR</code> 트리거
+    <div class="desc">페이지 로드 즉시 <code>throw new Error()</code>. monitor 의 PlaywrightSession 이 JS 에러 + 스크린샷 캡처.</div>
+  </li>
+  <li>
+    <a href="./blank.html">blank.html</a> — <code>BLANK_SCREEN_DETECTED</code> 트리거
+    <div class="desc">빈 <code>&lt;body&gt;&lt;/body&gt;</code>. body height &lt; 50px 검출.</div>
+  </li>
+  <li>
+    <a href="./content-invalid.html">content-invalid.html</a> — <code>BODY_INVALID</code> 트리거
+    <div class="desc">정상 HTML 같지만 본문에 "Whitelabel Error Page" 시그니처 포함. BodySanityChecker 가 200-위장 에러 페이지 검출.</div>
+  </li>
+</ul>
+
+<h2>주의</h2>
+<p>본 페이지들은 의도적으로 비정상 동작을 트리거합니다. 운영 모니터링 대상이 아닙니다.</p>
+</body>
+</html>
